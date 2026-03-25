@@ -1,0 +1,66 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* ── Base ─────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #F9FAFB;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ───────────────────────────────────────────── */
+h1, h2, h3, .font-display { font-family: 'Playfair Display', serif; }
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #6366F1; border-radius: 99px; }
+
+/* ── Utility Classes ──────────────────────────────────────── */
+.btn-primary {
+  @apply bg-accent text-white px-6 py-2.5 rounded-lg font-medium
+         hover:bg-accent-dark transition-all duration-200
+         active:scale-95 shadow-md hover:shadow-accent/30;
+}
+.btn-outline {
+  @apply border-2 border-primary text-primary px-6 py-2.5 rounded-lg font-medium
+         hover:bg-primary hover:text-white transition-all duration-200;
+}
+.card {
+  @apply bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300;
+}
+.input-field {
+  @apply w-full border border-gray-200 rounded-xl px-4 py-3 text-sm
+         focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent
+         transition-all duration-200 bg-white;
+}
+.badge {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+}
+.section-title {
+  @apply font-display text-3xl md:text-4xl font-bold text-primary;
+}
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* ── Page Transition ──────────────────────────────────────── */
+.page-enter { animation: fadeUp 0.4s ease forwards; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Loading Skeleton ─────────────────────────────────────── */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded-lg;
+}
+
+/* ── Stripe ───────────────────────────────────────────────── */
+.StripeElement {
+  @apply input-field;
+}
